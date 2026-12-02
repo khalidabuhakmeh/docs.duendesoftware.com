@@ -9,12 +9,14 @@ redirect_from:
   - /identityserver/v7/ui/logout/
 ---
 
-The logout page is responsible for terminating the user's authentication session.
+The logout page is responsible for ending the user's authentication session.
 This is a potentially complicated process and involves these steps:
 
 * Ending the session by removing the authentication session cookie in your IdentityServer.
 * Possibly triggering sign-out in an external provider if an external login was used.
 * Notify all client applications that the user has signed out.
+* Clear any application-specific state, such as shopping carts or cached preferences.
+* Optionally, show a confirmation page that the user has been signed out.
 * If the logout is client initiated, redirect the user back to the client.
 
 See [what gets cleaned up at logout](/identityserver/ui/logout/cleanup-overview.md) for a summary of the sessions, cookies, and tokens affected by these steps.
